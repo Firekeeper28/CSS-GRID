@@ -1,0 +1,114 @@
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+  body {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    height: 100vh;/*When you remove the height, the grid wouldnt strtch*/
+     display: grid;
+    grid-template-areas: 
+    'header header header'
+    'nav content sidebar'
+    'nav footer footer'
+    ;
+    grid-template-columns: 1fr 4fr 1fr;
+    grid-template-rows: 80px 1fr 70px; 
+  }
+  
+   .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333;
+    padding: 10px 20px;
+    color: white;
+  }
+
+  .navbar-brand {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5em;
+  }
+
+  .navbar-toggler {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8em;
+    cursor: pointer;
+    display: none; /* Hidden by default on larger screens */
+  }
+
+  .navbar-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+  }
+
+  .nav-item {
+    margin-left: 20px;
+  }
+
+  .nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+    font-size: 30px;
+  }
+
+  .nav-link:hover {
+    color: #9d9a9a;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .navbar-toggler {
+      display: block; /* Show toggler on smaller screens */
+    }
+
+    .navbar-nav {
+      display: none; /* Hide navigation links by default */
+      flex-direction: column;
+      width: 100%;
+      background-color: #444;
+      position: absolute;
+      top: 60px; /* Adjust based on your navbar height */
+      left: 0;
+      padding: 10px 0;
+    }
+
+    .navbar-nav.active {
+      display: flex; /* Show navigation links when active */
+    }
+
+    .nav-item {
+      margin: 10px 0;
+      text-align: center;
+    }
+  }
+
+  header, footer, main, nav, aside {
+    background: steelblue;
+    color: white;
+    padding: 20px;
+    border: skyblue 1px solid;
+  }
+  header {
+    grid-area: header;
+  }
+  nav {
+    grid-area: nav;
+  }
+  main {
+    grid-area: content;
+  }
+  aside {
+    grid-area: sidebar;
+  }
+  footer {
+    grid-area: footer;
+  }
